@@ -1,6 +1,10 @@
 # intializations
-from flask import Flask
+from flask import *
 from werkzeug.security import generate_password_hash
+
+# importing blueprint #
+from routes.auth import auth_bp
+
 
 from models import db, User
 
@@ -34,6 +38,8 @@ with app.app_context():
 @app.route('/main')
 def home():
     return "Home page opened successfully"
+
+app.register_blueprint(auth_bp)
 
 
 if __name__=='__main__' :
