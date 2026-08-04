@@ -1,0 +1,34 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block sidebar_active %}users{% endblock %}
+
+{% block main %}
+<h4 class="mb-4">Users List</h4>
+
+<form class="d-flex mb-4" role="search">
+  <input class="form-control me-2" type="search" placeholder="Search by name or ID" aria-label="Search">
+  <button class="btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <thead>
+      <tr>
+        <th>User ID</th><th>User Name</th><th>Email</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td><td>John Doe</td><td>john@gmail.com</td>
+        <td><span class="badge bg-success">Approved</span></td>
+        <td><button class="btn btn-sm btn-danger">Blacklist</button></td>
+      </tr>
+      <tr>
+        <td>2</td><td>Jane Smith</td><td>jane@gmail.com</td>
+        <td><span class="badge bg-warning text-dark">Pending</span></td>
+        <td><button class="btn btn-sm btn-danger">Blacklist</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

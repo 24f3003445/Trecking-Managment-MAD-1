@@ -1,0 +1,41 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Manage Staff{% endblock %}
+{% block sidebar_active %}staff{% endblock %}
+
+{% block main %}
+<h4 class="mb-4">Staff Requests</h4>
+
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link active" href="#">Pending (3)</a></li>
+  <li class="nav-item"><a class="nav-link" href="#">Approved (15)</a></li>
+  <li class="nav-item"><a class="nav-link" href="#">Blacklisted (2)</a></li>
+</ul>
+
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Staff ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Status</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>S001</td><td>Vikas Singh</td><td>vikas@mail.com</td><td>9876543210</td>
+        <td><span class="badge bg-warning text-dark">Pending</span></td>
+        <td>
+          <button class="btn btn-sm btn-success">Approve</button>
+          <button class="btn btn-sm btn-danger">Reject</button>
+        </td>
+      </tr>
+      <tr>
+        <td>S002</td><td>Neha Joshi</td><td>neha@mail.com</td><td>9123456780</td>
+        <td><span class="badge bg-warning text-dark">Pending</span></td>
+        <td>
+          <button class="btn btn-sm btn-success">Approve</button>
+          <button class="btn btn-sm btn-danger">Reject</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "staff/staff_base.html" %}
+{% block title %}Manage Trek{% endblock %}
+{% block sidebar_active %}treks{% endblock %}
+
+{% block main %}
+<h3 class="fw-bold mb-4">Everest Base Camp</h3>
+
+<div class="border rounded p-3 mb-4 bg-white shadow-sm">
+  <h6 class="fw-bold mb-3">Trek Information</h6>
+  <div class="row g-3">
+    <div class="col-md-6 d-flex flex-column gap-2">
+      <div class="row">
+        <div class="col-5 fw-bold text-dark">Location</div>
+        <div class="col-7 text-secondary">Nepal</div>
+      </div>
+      <div class="row">
+        <div class="col-5 fw-bold text-dark">Duration</div>
+        <div class="col-7 text-secondary">12 Days</div>
+      </div>
+      <div class="row">
+        <div class="col-5 fw-bold text-dark">Start Date</div>
+        <div class="col-7 text-secondary">20 May 2026</div>
+      </div>
+      <div class="row">
+        <div class="col-5 fw-bold text-dark">End Date</div>
+        <div class="col-7 text-secondary">31 May 2026</div>
+      </div>
+    </div>
+
+    <div class="col-md-6 d-flex flex-column gap-2">
+      <div class="row align-items-center pb-1">
+        <div class="col-5 fw-bold text-dark">Total Slots</div>
+        <div class="col-7 text-secondary">20</div>
+      </div>
+      <div class="row align-items-center pb-1">
+        <label for="availableSlots" class="col-5 col-form-label fw-bold text-dark pt-0 pb-0">Available Slots</label>
+        <div class="col-7">
+          <input type="number" class="form-control form-control-sm" id="availableSlots" value="10">
+        </div>
+      </div>
+      <div class="row align-items-center">
+        <label for="trekStatus" class="col-5 col-form-label fw-bold text-dark pt-0 pb-0">Status</label>
+        <div class="col-7">
+          <select class="form-select form-select-sm" id="trekStatus">
+            <option value="open" selected>Open</option>
+            <option value="closed">Closed</option>
+            <option value="started">Started</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h6 class="fw-bold mb-3 mt-4">Participants (12)</h6>
+<div class="table-responsive border rounded mb-4 shadow-sm">
+  <table class="table table-hover mb-0 align-middle">
+    <thead class="table-light">
+      <tr>
+        <th class="text-dark fw-bold border-bottom-0">User Name</th>
+        <th class="text-dark fw-bold border-bottom-0">Email</th>
+        <th class="text-dark fw-bold border-bottom-0">Booking Date</th>
+        <th class="text-dark fw-bold border-bottom-0">Status</th>
+      </tr>
+    </thead>
+    <tbody class="border-top-0">
+      <tr>
+        <td class="text-secondary">Amit Sharma</td>
+        <td class="text-secondary">amit@mail.com</td>
+        <td class="text-secondary">12 May 2026</td>
+        <td class="text-secondary">Booked</td>
+      </tr>
+      <tr>
+        <td class="text-secondary">Priya Patel</td>
+        <td class="text-secondary">priya@mail.com</td>
+        <td class="text-secondary">12 May 2026</td>
+        <td class="text-secondary">Booked</td>
+      </tr>
+      <tr>
+        <td class="text-secondary">Rahul Verma</td>
+        <td class="text-secondary">rahul@mail.com</td>
+        <td class="text-secondary">13 May 2026</td>
+        <td class="text-secondary">Booked</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="d-flex gap-3">
+  <button class="btn btn-outline-primary px-4 py-2 fw-semibold">Mark as Started</button>
+  <button class="btn btn-outline-success px-4 py-2 fw-semibold">Mark as Completed</button>
+</div>
+{% endblock %}
