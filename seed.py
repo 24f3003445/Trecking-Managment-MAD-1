@@ -5,10 +5,10 @@ from werkzeug.security import generate_password_hash
 from datetime import datetime
 
 with app.app_context():
-    # Optional: wipe existing sample data first, so re-running doesn't duplicate
-    db.session.query(Treck).delete()
+    # to delete the exsisting data if needed.
+    #db.session.query(Treck).delete()
     #db.session.query(User).filter(User.user_role != "admin").delete()
-    db.session.commit()
+    #db.session.commit()
 
   
     # --- Sample Staff ---

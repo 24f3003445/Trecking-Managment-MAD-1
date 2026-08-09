@@ -12,13 +12,13 @@ from models import db, User
 
 app=Flask(__name__)
 
-# configurations
+
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///trekking.db'
 app.config['SECRET_KEY'] = 'trecking_managment_secret_key'
 
 db.init_app(app)
 
-# admin data setup
+# admin
 with app.app_context():
     db.create_all()
     if not User.query.filter_by(user_role="admin").first():

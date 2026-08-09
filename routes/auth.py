@@ -12,17 +12,15 @@ def login():
         pwd = request.form["password"]
         user = User.query.filter_by(user_email=email).first()
         if user and check_password_hash(user.user_password, pwd):
-            # Check blacklist BEFORE deciding which dashboard to show
+
             if user.user_status == "blacklisted":
                 flash("Your account has been blacklisted. Contact admin.", "danger")
                 return redirect(url_for("auth.login"))
 
-            # Staff must be approved by admin before they can log in
             if user.user_role == "staff" and user.user_status != "approved":
                 flash("Your staff account is awaiting admin approval.", "warning")
                 return redirect(url_for("auth.login"))
 
-            # Only NOW do we let them in — save who's logged in
             session['user_id'] = user.user_id
             session['user_role'] = user.user_role
 
@@ -63,7 +61,7 @@ def register():
             flash("Email already registered.", "danger")
             return redirect(url_for("auth.register"))
         
-        # Staff needs admin approval before they can log in. Users don't.
+        # admin approval for staff
         if role == "staff":
             initial_status = "pending"
         else:
@@ -74,8 +72,7 @@ def register():
             user_email=email,
             user_password=hashed_pwd,
             user_role=role,
-            user_status=initial_status   # <-- was hardcoded "pending" before, now depends on role
-        )
+            user_status=initial_status)
         db.session.add(new_user)
         db.session.commit()
         flash("Registration successful! Please log in.", "success")
@@ -84,7 +81,6 @@ def register():
 
 @auth_bp.route('/logout')
 def logout():
-    # Clears out the user_id and role from the browser session
     session.clear()
     flash('You have been logged out.', 'info')
     return redirect(url_for('home'))

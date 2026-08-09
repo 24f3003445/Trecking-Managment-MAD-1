@@ -27,8 +27,7 @@ def staff_dashboard():
         'staff/staff_dashboard.html',
         assigned_treks=assigned_treks,
         total_participants=total_participants,
-        open_treks_count=open_treks_count
-    )
+        open_treks_count=open_treks_count)
 
 
 @staff_bp.route('/staff_my_treks')
@@ -39,8 +38,9 @@ def staff_my_treks():
 
     staff_id = session.get('user_id')
     assigned_treks = Treck.query.filter_by(assigned_staff_id=staff_id).order_by(Treck.start_date.desc()).all()
-
-    return render_template('staff/staff_my_treks.html', assigned_treks=assigned_treks)
+    return render_template(
+        'staff/staff_my_treks.html', 
+        assigned_treks=assigned_treks)
 
 
 @staff_bp.route('/staff_manage_trek/<int:treck_id>', methods=['GET', 'POST'])
@@ -54,7 +54,6 @@ def staff_manage_trek(treck_id):
         flash("Treck not found.", "danger")
         return redirect(url_for('staff.staff_my_treks'))
 
-    # Enforce "only assigned staff can manage their treks" from the spec
     if treck.assigned_staff_id != session.get('user_id'):
         flash("You are not authorized to manage this treck.", "danger")
         return redirect(url_for('staff.staff_my_treks'))
@@ -70,13 +69,9 @@ def staff_manage_trek(treck_id):
                 flash("Available slots must be a whole number.", "danger")
                 return redirect(url_for('staff.staff_manage_trek', treck_id=treck_id))
 
-        # Staff can only move a treck between these three statuses.
-        # Pending/Approved are admin-level and set before staff ever sees it.
         if new_status in ['Open', 'Closed', 'Completed']:
             treck.treck_status = new_status
             if new_status == 'Completed':
-                # Cascade: anyone still 'Booked' on a completed treck becomes 'Completed' too,
-                # so it correctly shows up in the user's trek history.
                 Booking.query.filter_by(treck_id=treck_id, book_status='Booked') \
                     .update({'book_status': 'Completed'})
 
@@ -85,8 +80,10 @@ def staff_manage_trek(treck_id):
         return redirect(url_for('staff.staff_manage_trek', treck_id=treck_id))
 
     participants = Booking.query.filter_by(treck_id=treck_id, book_status='Booked').all()
-
-    return render_template('staff/staff_manage_trek.html', treck=treck, participants=participants)
+    return render_template(
+        'staff/staff_manage_trek.html', 
+        treck=treck, 
+        participants=participants)
 
 
 @staff_bp.route('/staff_participants')
@@ -98,11 +95,10 @@ def staff_participants():
     staff_id = session.get('user_id')
     treck_ids = [t.treck_id for t in Treck.query.filter_by(assigned_staff_id=staff_id).all()]
 
-    participants = Booking.query.filter(
-        Booking.treck_id.in_(treck_ids), Booking.book_status == 'Booked'
-    ).order_by(Booking.book_date.desc()).all()
-
-    return render_template('staff/staff_participants.html', participants=participants)
+    participants = Booking.query.filter(Booking.treck_id.in_(treck_ids), Booking.book_status == 'Booked').order_by(Booking.book_date.desc()).all()
+    return render_template(
+        'staff/staff_participants.html', 
+        participants=participants)
 
 
 @staff_bp.route('/staff_profile', methods=['GET', 'POST'])
