@@ -1,86 +1,52 @@
-{% extends "user/user_base.html" %}
+{% extends 'user/user_base.html' %}
 {% block title %}My Bookings{% endblock %}
-{% block sidebar_active %}bookings{% endblock %}
+{% block page_title %}My Bookings{% endblock %}
 
-{% block main %}
-<h1 class="mb-4">My Bookings</h1>
-
-<div class="table-responsive border rounded bg-white shadow-sm mb-5">
-    <table class="table table-hover mb-0 align-middle">
-        <thead class="table-light">
-        <tr>
-            <th class="text-dark fw-bold border-bottom-0">Trek Name</th>
-            <th class="text-dark fw-bold border-bottom-0">Booking Date</th>
-            <th class="text-dark fw-bold border-bottom-0">Trek Duration</th>
-            <th class="text-dark fw-bold border-bottom-0">Status</th>
-            <th class="text-dark fw-bold border-bottom-0">Actions</th>
-        </tr>
-        </thead>
-        <tbody class="border-top-0">
-        <tr>
-            <td class="text-dark fw-medium">Everest Base Camp</td>
-            <td class="text-secondary">10 May 2026</td>
-            <td class="text-secondary">15 days</td>
-            <td class="text-secondary"><span class="badge bg-success">Booked</span></td>
-            <td>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bookingDetailModal">
-                    View Details
-                </button>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-dark fw-medium">Annapurna Circuit</td>
-            <td class="text-secondary">10 May 2026</td>
-            <td class="text-secondary">12 days</td>
-            <td class="text-secondary"><span class="badge bg-success">Booked</span></td>
-            <td>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bookingDetailModal">
-                    View Details
-                </button>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-</div>
-
-<div class="modal fade" id="bookingDetailModal" tabindex="-1" aria-labelledby="bookingDetailModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content p-3">
-      <div class="modal-header border-0 d-flex align-items-center">
-        <a href="#" class="text-decoration-none fw-semibold text-primary" data-bs-dismiss="modal">
-          <i class="bi bi-arrow-left"></i> Back to Bookings
-        </a>
-        <h3 class="modal-title fw-bold mx-auto text-dark" id="bookingDetailModalLabel">Everest Base Camp</h3>
-        <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <div class="row mb-4">
-          <div class="col-md-5 d-flex align-items-center">
-            <div class="w-100 bg-light rounded d-flex justify-content-center align-items-center shadow-sm" style="height: 250px;">
-              <i class="bi bi-image text-secondary" style="font-size: 5rem;"></i>
-            </div>
-          </div>
-          <div class="col-md-7 d-flex flex-column justify-content-center px-4">
-            <div class="row mb-2"><div class="col-5 fw-semibold text-dark">Location</div><div class="col-7 text-secondary">Nepal</div></div>
-            <div class="row mb-2"><div class="col-5 fw-semibold text-dark">Difficulty</div><div class="col-7 text-secondary">Hard</div></div>
-            <div class="row mb-2"><div class="col-5 fw-semibold text-dark">Duration</div><div class="col-7 text-secondary">15 Days</div></div>
-            <div class="row mb-2"><div class="col-5 fw-semibold text-dark">Start Date</div><div class="col-7 text-secondary">20 May 2026</div></div>
-            <div class="row mb-2"><div class="col-5 fw-semibold text-dark">End Date</div><div class="col-7 text-secondary">04 Jun 2026</div></div>
-            <div class="row mb-2"><div class="col-5 fw-semibold text-dark">Booking Status</div><div class="col-7 text-success fw-bold">Confirmed</div></div>
-          </div>
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Trek Name</th>
+                        <th>Booking Date</th>
+                        <th>Trek Dates</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if bookings %}
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.treck.treck_name }}</td>
+                            <td>{{ booking.book_date.strftime('%d %b %Y') }}</td>
+                            <td>{{ booking.treck.start_date.strftime('%d %b') }} - {{ booking.treck.end_date.strftime('%d %b %Y') }}</td>
+                            <td>
+                                {% if booking.book_status == 'Booked' %}
+                                    <span class="badge bg-primary">Booked</span>
+                                {% elif booking.book_status == 'Completed' %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ booking.book_status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if booking.book_status == 'Booked' %}
+                                <form method="POST" action="{{ url_for('user.cancel_booking', booking_id=booking.book_id) }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-4">You have no active bookings at the moment. Time to start exploring!</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
         </div>
-        <div class="mt-4">
-          <h6 class="fw-bold text-dark mb-2">Description</h6>
-          <p class="text-secondary" style="font-size: 0.95rem;">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-          </p>
-        </div>
-      </div>
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-outline-danger px-4 py-2 fw-semibold">Cancel Booking</button>
-        <button type="button" class="btn btn-primary px-4 py-2 fw-semibold">Download Ticket</button>
-      </div>
     </div>
-  </div>
 </div>
 {% endblock %}

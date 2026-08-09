@@ -1,13 +1,17 @@
 {% extends "admin/admin_base.html" %}
 {% block title %}Manage Users{% endblock %}
-{% block sidebar_active %}users{% endblock %}
+{% block sidebar_active %}User Management{% endblock %}
 
 {% block main %}
 <h4 class="mb-4">Users List</h4>
 
-<form class="d-flex mb-4" role="search">
-  <input class="form-control me-2" type="search" placeholder="Search by name or ID" aria-label="Search">
+<form class="d-flex mb-4" role="search" method="GET" action="{{ url_for('admin.manage_users') }}">
+  <input class="form-control me-2" type="search" name="search" placeholder="Search by name or ID"
+         aria-label="Search" value="{{ search }}">
   <button class="btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+  {% if search %}
+  <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline-secondary ms-2">Clear</a>
+  {% endif %}
 </form>
 
 <div class="table-responsive">
@@ -18,16 +22,31 @@
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>1</td><td>John Doe</td><td>john@gmail.com</td>
-        <td><span class="badge bg-success">Approved</span></td>
-        <td><button class="btn btn-sm btn-danger">Blacklist</button></td>
-      </tr>
-      <tr>
-        <td>2</td><td>Jane Smith</td><td>jane@gmail.com</td>
-        <td><span class="badge bg-warning text-dark">Pending</span></td>
-        <td><button class="btn btn-sm btn-danger">Blacklist</button></td>
-      </tr>
+      {% for user in all_users %}
+          <tr>
+            <td>{{ user.user_id }}</td>
+            <td>{{ user.user_name }}</td>
+            <td>{{ user.user_email }}</td>
+            <td>
+              {% if user.user_status == 'blacklisted' %}
+                <span class="badge bg-dark">Blacklisted</span>
+              {% else %}
+                <span class="badge bg-success">Approved</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if user.user_status != 'blacklisted' %}
+              <form action="{{ url_for('admin.blacklist_user', user_id=user.user_id) }}" method="POST" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-danger">Blacklist</button>
+              </form>
+              {% else %}
+              <span class="text-muted small">No actions</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-4">No users found.</td></tr>
+          {% endfor %}
     </tbody>
   </table>
 </div>

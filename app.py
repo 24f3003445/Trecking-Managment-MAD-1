@@ -4,7 +4,9 @@ from werkzeug.security import generate_password_hash
 
 # importing blueprint #
 from routes.auth import auth_bp
-
+from routes.admin import admin_bp
+from routes.user import user_bp
+from routes.staff import staff_bp
 
 from models import db, User
 
@@ -22,7 +24,6 @@ with app.app_context():
     if not User.query.filter_by(user_role="admin").first():
         hashed_password=generate_password_hash('admin123')
         admin = User(
-            user_id= 1,
             user_name="admin",
             user_email="admin@trekking.com",
             user_password=hashed_password,
@@ -35,11 +36,15 @@ with app.app_context():
     else:
         print("admin not created successfully..")
 
-@app.route('/main')
+@app.route('/')
 def home():
-    return "Home page opened successfully"
+    return render_template('index.html')
 
 app.register_blueprint(auth_bp)
+app.register_blueprint(admin_bp)
+app.register_blueprint(user_bp)
+app.register_blueprint(staff_bp)
+print("Blueprints registered successfully..")
 
 
 if __name__=='__main__' :

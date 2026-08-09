@@ -1,94 +1,79 @@
-{% extends "staff/staff_base.html" %}
+{% extends 'staff/staff_base.html' %}
 {% block title %}Manage Trek{% endblock %}
-{% block sidebar_active %}treks{% endblock %}
+{% block page_title %}Manage Trek{% endblock %}
 
-{% block main %}
-<h3 class="fw-bold mb-4">Everest Base Camp</h3>
+{% block content %}
+<a href="{{ url_for('staff.staff_my_treks') }}" class="text-decoration-none">&larr; Back to My Treks</a>
+<h4 class="mt-2 mb-4">{{ treck.treck_name }}</h4>
 
-<div class="border rounded p-3 mb-4 bg-white shadow-sm">
-  <h6 class="fw-bold mb-3">Trek Information</h6>
-  <div class="row g-3">
-    <div class="col-md-6 d-flex flex-column gap-2">
-      <div class="row">
-        <div class="col-5 fw-bold text-dark">Location</div>
-        <div class="col-7 text-secondary">Nepal</div>
-      </div>
-      <div class="row">
-        <div class="col-5 fw-bold text-dark">Duration</div>
-        <div class="col-7 text-secondary">12 Days</div>
-      </div>
-      <div class="row">
-        <div class="col-5 fw-bold text-dark">Start Date</div>
-        <div class="col-7 text-secondary">20 May 2026</div>
-      </div>
-      <div class="row">
-        <div class="col-5 fw-bold text-dark">End Date</div>
-        <div class="col-7 text-secondary">31 May 2026</div>
-      </div>
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="mb-3">Trek Information</h6>
+                <p class="mb-1"><strong>Location:</strong> {{ treck.treck_location }}</p>
+                <p class="mb-1"><strong>Difficulty:</strong> {{ treck.treck_difficulty }}</p>
+                <p class="mb-1"><strong>Duration:</strong> {{ treck.treck_duration }}</p>
+                <p class="mb-1"><strong>Start Date:</strong> {{ treck.start_date.strftime('%d %b %Y') }}</p>
+                <p class="mb-1"><strong>End Date:</strong> {{ treck.end_date.strftime('%d %b %Y') }}</p>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="mb-3">Update Trek</h6>
+                <form method="POST" action="{{ url_for('staff.staff_manage_trek', treck_id=treck.treck_id) }}">
+                    <div class="mb-3">
+                        <label class="form-label">Available Slots</label>
+                        <input type="number" min="0" name="available_slots" class="form-control"
+                               value="{{ treck.available_slots }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="treck_status" class="form-select">
+                            <option value="Open" {% if treck.treck_status == 'Open' %}selected{% endif %}>Open</option>
+                            <option value="Closed" {% if treck.treck_status == 'Closed' %}selected{% endif %}>Closed</option>
+                            <option value="Completed" {% if treck.treck_status == 'Completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                </form>
+            </div>
+        </div>
     </div>
 
-    <div class="col-md-6 d-flex flex-column gap-2">
-      <div class="row align-items-center pb-1">
-        <div class="col-5 fw-bold text-dark">Total Slots</div>
-        <div class="col-7 text-secondary">20</div>
-      </div>
-      <div class="row align-items-center pb-1">
-        <label for="availableSlots" class="col-5 col-form-label fw-bold text-dark pt-0 pb-0">Available Slots</label>
-        <div class="col-7">
-          <input type="number" class="form-control form-control-sm" id="availableSlots" value="10">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="mb-3">Participants ({{ participants|length }})</h6>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Booking Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if participants %}
+                                {% for booking in participants %}
+                                <tr>
+                                    <td>{{ booking.user.user_name }}</td>
+                                    <td>{{ booking.user.user_email }}</td>
+                                    <td>{{ booking.book_date.strftime('%d %b %Y') }}</td>
+                                    <td><span class="badge bg-primary">{{ booking.book_status }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4" class="text-center text-muted py-3">No participants registered yet.</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="row align-items-center">
-        <label for="trekStatus" class="col-5 col-form-label fw-bold text-dark pt-0 pb-0">Status</label>
-        <div class="col-7">
-          <select class="form-select form-select-sm" id="trekStatus">
-            <option value="open" selected>Open</option>
-            <option value="closed">Closed</option>
-            <option value="started">Started</option>
-            <option value="completed">Completed</option>
-          </select>
-        </div>
-      </div>
     </div>
-  </div>
-</div>
-
-<h6 class="fw-bold mb-3 mt-4">Participants (12)</h6>
-<div class="table-responsive border rounded mb-4 shadow-sm">
-  <table class="table table-hover mb-0 align-middle">
-    <thead class="table-light">
-      <tr>
-        <th class="text-dark fw-bold border-bottom-0">User Name</th>
-        <th class="text-dark fw-bold border-bottom-0">Email</th>
-        <th class="text-dark fw-bold border-bottom-0">Booking Date</th>
-        <th class="text-dark fw-bold border-bottom-0">Status</th>
-      </tr>
-    </thead>
-    <tbody class="border-top-0">
-      <tr>
-        <td class="text-secondary">Amit Sharma</td>
-        <td class="text-secondary">amit@mail.com</td>
-        <td class="text-secondary">12 May 2026</td>
-        <td class="text-secondary">Booked</td>
-      </tr>
-      <tr>
-        <td class="text-secondary">Priya Patel</td>
-        <td class="text-secondary">priya@mail.com</td>
-        <td class="text-secondary">12 May 2026</td>
-        <td class="text-secondary">Booked</td>
-      </tr>
-      <tr>
-        <td class="text-secondary">Rahul Verma</td>
-        <td class="text-secondary">rahul@mail.com</td>
-        <td class="text-secondary">13 May 2026</td>
-        <td class="text-secondary">Booked</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<div class="d-flex gap-3">
-  <button class="btn btn-outline-primary px-4 py-2 fw-semibold">Mark as Started</button>
-  <button class="btn btn-outline-success px-4 py-2 fw-semibold">Mark as Completed</button>
 </div>
 {% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'user/user_base.html' %}
+{% block title %}Trek Details{% endblock %}
+{% block page_title %}Trek Details{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('user.user_dashboard') }}" class="text-decoration-none mb-3 d-inline-block">&larr; Back to Treks</a>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h4 class="fw-bold mb-4">{{ treck.treck_name }}</h4>
+
+    <div class="row g-4">
+      <div class="col-md-5">
+
+        <div class="d-flex align-items-center justify-content-center" style="height: 260px;">
+          {% if treck.treck_id %}
+              <img src="{{ url_for('static', filename='uploads/' ~ treck.treck_id ~ '.jpg') }}" alt="{{ treck.treck_name }}" class="img-fluid rounded" style="max-height: 100%; max-width: 100%;">
+          {% else %}
+              <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
+              <circle cx="66" cy="22" r="9" fill="#c9ccd1"/>
+              <path d="M4 70 L32 32 L48 54 L60 38 L86 70 Z" fill="#b9bdc3"/>
+              <path d="M4 70 L32 32 L48 54 L38 68 L20 70 Z" fill="#9fa3aa"/>
+            </svg>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <table class="table table-borderless mb-0">
+          <tbody>
+            <tr>
+              <td class="text-muted" style="width: 40%;">Location</td>
+              <td class="fw-semibold">{{ treck.treck_location }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted">Difficulty</td>
+              <td class="fw-semibold">{{ treck.treck_difficulty }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted">Duration</td>
+              <td class="fw-semibold">{{ treck.treck_duration }} Days</td>
+            </tr>
+            <tr>
+              <td class="text-muted">Start Date</td>
+              <td class="fw-semibold">{{ treck.start_date.strftime('%d %b %Y') }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted">End Date</td>
+              <td class="fw-semibold">{{ treck.end_date.strftime('%d %b %Y') }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted">Available Slots</td>
+              <td class="fw-semibold">{{ treck.available_slots }}</td>
+            </tr>
+            <tr>
+              <td class="text-muted">Price</td>
+              <td class="fw-semibold">₹{{ treck.treck_price }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <h6 class="fw-bold">Description</h6>
+    <p class="text-muted mb-4">
+      Join us on the {{ treck.treck_name }} trek through {{ treck.treck_location }} — a {{ treck.treck_duration }}-day
+      {{ treck.treck_difficulty | lower }} trek offering breathtaking views and an unforgettable outdoor experience.
+      Suitable for trekkers looking for a {{ treck.treck_difficulty | lower }}-level adventure.
+    </p>
+
+    <div class="text-end">
+      {% if already_booked %}
+        <button class="btn btn-outline-success" disabled>Already Booked</button>
+      {% elif treck.treck_status != 'Open' %}
+        <button class="btn btn-secondary" disabled>Not Open for Booking</button>
+      {% elif treck.available_slots and treck.available_slots > 0 %}
+        <form method="POST" action="{{ url_for('user.book_treck', treck_id=treck.treck_id) }}">
+          <button type="submit" class="btn btn-primary px-4">Book Now</button>
+        </form>
+      {% else %}
+        <button class="btn btn-secondary" disabled>Fully Booked</button>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

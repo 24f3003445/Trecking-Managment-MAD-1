@@ -1,6 +1,6 @@
 {% extends "admin/admin_base.html" %}
 {% block title %}Admin Dashboard{% endblock %}
-{% block sidebar_active %}dashboard{% endblock %}
+{% block sidebar_active %}Dashboard{% endblock %}
 
 {% block main %}
 <h4>Dashboard</h4>
@@ -10,9 +10,9 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start">
           <p class="card-title text-muted fw-bold mb-0">Total Treks</p>
-          <img src="/static/mountain_logo.png" alt="Treks logo" style="max-height: 30px;">
+          <img src="/static/mountailLogo.png" alt="Treks logo" style="max-height: 30px;">
         </div>
-        <p class="card-text fs-3 fw-bold text-dark mb-0">25</p>
+        <p class="card-text fs-3 fw-bold text-dark mb-0">{{ total_trecks }}</p>
       </div>
     </div>
   </div>
@@ -21,9 +21,9 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start">
           <p class="card-title text-muted fw-bold mb-0">Total Users</p>
-          <img src="/static/user_logo.png" alt="Users logo" style="max-height: 30px;">
+          <img src="/static/user_Logo.png" alt="Users logo" style="max-height: 30px;">
         </div>
-        <p class="card-text fs-3 fw-bold text-dark mb-0">120</p>
+        <p class="card-text fs-3 fw-bold text-dark mb-0">{{ total_users }}</p>
       </div>
     </div>
   </div>
@@ -32,9 +32,9 @@
       <div class="card-body">
         <div class="d-flex justify-content-between align-items-start">
           <p class="card-title text-muted fw-bold mb-0">Total Staff</p>
-          <img src="/static/staff_logo.png" alt="Staff logo" style="max-height: 30px;">
+          <img src="/static/staff_Logo.png" alt="Staff logo" style="max-height: 30px;">
         </div>
-        <p class="card-text fs-3 fw-bold text-dark mb-0">18</p>
+        <p class="card-text fs-3 fw-bold text-dark mb-0">{{ total_staff }}</p>
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@
           <p class="card-title text-muted fw-bold mb-0">Total Bookings</p>
           <img src="/static/bookings_logo.png" alt="Bookings logo" style="max-height: 30px;">
         </div>
-        <p class="card-text fs-3 fw-bold text-dark mb-0">185</p>
+        <p class="card-text fs-3 fw-bold text-dark mb-0">{{ total_bookings }}</p>
       </div>
     </div>
   </div>
@@ -64,16 +64,17 @@
       </tr>
     </thead>
     <tbody>
+      {% for booking in recent_bookings %}
       <tr>
-        <td>1</td><td>John Doe</td><td>Everest Base Camp</td><td>2026-08-15</td>
+        <td>{{ booking.book_id }}</td>
+        <td>{{ booking.user.user_name }}</td>
+        <td>{{ booking.treck.treck_name }}</td>
+        <td>{{ booking.book_date }}</td>
         <td><span class="badge bg-success">Booked</span></td>
       </tr>
-      <tr>
-        <td>2</td><td>Jane Smith</td><td>Annapurna Circuit</td><td>2026-08-16</td>
-        <td><span class="badge bg-secondary">Cancelled</span></td>
-      </tr>
+      {% endfor %}
     </tbody>
   </table>
-  <a href="admin_bookings.html">View All Bookings →</a>
+  <a href="{{ url_for('admin.admin_bookings') }}">View All Bookings →</a>
 </div>
 {% endblock %}

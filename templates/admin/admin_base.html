@@ -9,48 +9,51 @@
   </head>
   <body>
     <nav class="navbar border-bottom" style="background-color: #f8f9fa;">
-      <div class="container-fluid d-flex justify-content-between">
-        <span class="navbar-text" style="font-size: xx-large; font-weight: 500; color: rgb(115, 114, 114);">
-          Trekking Management Application
+      <div class="container-fluid d-flex justify-content">
+        <span class="navbar-text" style="font-size: xx-large; font-weight: 500; color: rgb(104, 101, 101);">
+          Trekking Management Application -Admin {% block sidebar_active %}{% endblock %}
         </span>
+        <span>
         <span class="navbar-text" style="font-size: xx-large;">Admin ></span>
       </div>
     </nav>
 
-    {% block sidebar_active %}{% endblock %}
 
     <div class="container-fluid">
       <div class="row">
         <aside class="col-md-3 col-lg-2 min-vh-100 border-end p-3" style="background-color: #f8f9fa;">
           <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'dashboard' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="admin_dashboard.html">Dashboard</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if 'Dashboard' in self.sidebar_active() %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('admin.admin_dashboard') }}">Dashboard</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'treks' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="admin_manage_treks.html">Treks</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if 'Treks' in self.sidebar_active() %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('admin.admin_treks') }}">Treks</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'staff' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="admin_manage_staff.html">Staff</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if 'Staff Management' in self.sidebar_active() %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('admin.manage_staff') }}">Staff</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'users' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="admin_manage_users.html">Users</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if 'User Management' in self.sidebar_active() %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('admin.manage_users') }}">Users</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'bookings' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="admin_bookings.html">Bookings</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-secondary d-flex align-items-center gap-3 py-2" href="#">Reports</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-secondary d-flex align-items-center gap-3 py-2" href="#">Settings</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if 'Bookings' in self.sidebar_active() %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('admin.admin_bookings') }}">Bookings</a>
             </li>
             <li class="nav-item mt-3">
-              <button type="button" class="btn btn-primary btn-lg w-100">Logout</button>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 text-danger" href="{{ url_for('auth.logout') }}">Logout</a>
             </li>
-          </ul>
+            </ul>
         </aside>
-
         <main class="col-md-9 col-lg-10 p-4">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
           {% block main %}{% endblock %}
         </main>
       </div>

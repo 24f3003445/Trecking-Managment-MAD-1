@@ -1,0 +1,65 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Edit Trek{% endblock %}
+{% block sidebar_active %}Treks{% endblock %}
+
+{% block main %}
+  <div class="card shadow-sm mx-auto mt-4" style="max-width: 800px;">
+    <div class="card-header bg-light py-3">
+      <h5 class="mb-0 fw-bold">Edit Trek: {{ new_Treck.treck_name }}</h5>
+    </div>
+    <div class="card-body p-4">
+      <form class="row g-3" action="{{ url_for('admin.edit_treck', treck_id=new_Treck.treck_id) }}" method="POST">
+        <div class="col-md-6">
+          <label class="form-label">Trek Name</label>
+          <input type="text" class="form-control" name="treck_name" value="{{ new_Treck.treck_name }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Location</label>
+          <input type="text" class="form-control" name="treck_location" value="{{ new_Treck.treck_location }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Difficulty</label>
+          <select class="form-select" name="treck_difficulty" required>
+            <option value="Easy" {% if new_Treck.treck_difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+            <option value="Moderate" {% if new_Treck.treck_difficulty == 'Moderate' %}selected{% endif %}>Moderate</option>
+            <option value="Hard" {% if new_Treck.treck_difficulty == 'Difficult' %}selected{% endif %}>Hard</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Duration (Days)</label>
+          <input type="number" class="form-control" name="treck_duration" value="{{ new_Treck.treck_duration }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Price (₹)</label>
+          <input type="number" class="form-control" name="treck_price" value="{{ new_Treck.treck_price }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Available Slots</label>
+          <input type="number" class="form-control" name="available_slots" value="{{ new_Treck.available_slots }}" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Start Date</label>
+          <input type="date" class="form-control" name="start_date" value="{{ (new_Treck.start_date | string)[:10] if new_Treck.start_date else '' }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">End Date</label>
+          <input type="date" class="form-control" name="end_date" value="{{ (new_Treck.end_date | string)[:10] if new_Treck.end_date else '' }}" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Assigned Staff</label>
+          <select class="form-select" name="assigned_staff_id" required>
+            {% for staff in approved_staff %}
+              <option value="{{ staff.user_id }}" {% if staff.user_id == new_Treck.assigned_staff_id %}selected{% endif %}>{{ staff.user_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12 mt-4 text-end">
+          <a href="{{ url_for('admin.admin_treks') }}" class="btn btn-secondary me-2">Cancel</a>
+          <button type="submit" class="btn btn-primary">Update Trek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

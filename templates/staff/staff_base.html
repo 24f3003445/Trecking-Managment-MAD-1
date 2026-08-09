@@ -13,41 +13,47 @@
         <span class="navbar-text" style="font-size: xx-large; font-weight: 500; color: rgb(115, 114, 114);">
           Trekking Management Application
         </span>
-        <span class="navbar-text" style="font-size: xx-large;">Staff Name ></span>
+        <span class="navbar-text" style="font-size: xx-large;">Staff ></span>
       </div>
     </nav>
-
-    {% block sidebar_active %}{% endblock %}
 
     <div class="container-fluid">
       <div class="row">
         <aside class="col-md-3 col-lg-2 min-vh-100 border-end p-3" style="background-color: #f8f9fa;">
           <ul class="nav nav-pills flex-column gap-1">
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'dashboard' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="staff_dashboard.html">Dashboard</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if request.endpoint == 'staff.staff_dashboard' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('staff.staff_dashboard') }}">Dashboard</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'treks' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="staff_manage_trek.html">My Treks</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if request.endpoint == 'staff.staff_my_treks' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('staff.staff_my_treks') }}">My Treks</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'participants' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="staff_participants.html">Participants</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if request.endpoint == 'staff.staff_participants' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('staff.staff_participants') }}">Participants</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if self.sidebar_active() == 'profile' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="staff_profile.html">Profile</a>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 {% if request.endpoint == 'staff.staff_profile' %}active bg-white text-primary fw-semibold{% else %}text-secondary{% endif %}" href="{{ url_for('staff.staff_profile') }}">Profile</a>
             </li>
             <li class="nav-item mt-3">
-              <button type="button" class="btn btn-primary btn-lg w-100">Logout</button>
+              <a class="nav-link d-flex align-items-center gap-3 py-2 text-danger" href="{{ url_for('auth.logout') }}">Logout</a>
             </li>
           </ul>
         </aside>
-
         <main class="col-md-9 col-lg-10 p-4">
-          {% block main %}{% endblock %}
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+          {% block content %}{% endblock %}
         </main>
       </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    {% block scripts %}{% endblock %}
   </body>
 </html>
